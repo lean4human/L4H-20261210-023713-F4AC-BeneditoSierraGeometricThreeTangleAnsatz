@@ -24,6 +24,30 @@
           "value": "该猜想询问三个局部 Bloch 向量的长度及其到主对角线的距离，是否足以表示所有非一般型 GHZ 态的真正三体纠缠，并尝试给出 Cayley 超行列式模长的几何表达式。"
         }
       },
+      "review": {
+        "boundary_cases": "The state constraints include coefficient and phase endpoints. The correction coefficient vanishes on the diagonal, and the distance definition applies to the whole line.",
+        "correspondence": {
+          "conclusion": "One real nonnegative function of the length triple makes the displayed identity exact for every state in the stated domain.",
+          "correspondence": "The definition wishpool_target_prop quantifies over the function first. The canonical, GHZ and type predicates gate the state equation, which uses the Euclidean length and distance definitions.",
+          "definitions": "Section II Eqs. (3)–(5), the Section II GHZ classification with Acín reference [1], Section III Eqs. (8) and (10), and Appendix B Eq. (B9) supply the definitions.",
+          "hypotheses": "The state is canonical and normalized with closed coefficient and phase bounds, belongs to GHZ, and fails the full conjunction defining type 5.",
+          "reviewer": "site-review-zhFvFxpY8vOpyhdYJIC4YIrvYT8NUuuAhWHGx9hHg50",
+          "scope": "The proposition records the conjecture in its positive direction and includes every published nongeneric GHZ type, including states whose length triples are on the diagonal.",
+          "source_statement": "Section III p. 7 Eq. (15) posits the identity for the GHZ class excluding type 5 with a nonnegative F of the Bloch-length vector."
+        },
+        "dependencies": "Target imports Mathlib and defines the partial traces and Bloch coordinate map locally. Equation locators are from Benedito–Sierra v2 and Acín et al. Eq. (23).",
+        "domains": "Canonical coefficients and phase are real. Each tensor index is binary. The function on physically realized triples can be extended by zero on all remaining real triples.",
+        "evidence": {
+          "audit_sha256": "e8da1cc415492b83e15ace1f47b4ee4ebd1ac986a58bf3f5f919f63e66394e7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45c9e6450a2d33d07a6c695b701ca3ad9fad2caa7deba9c4325c555a1a5b369f"
+        },
+        "nonvacuity": "The standard GHZ state in the type-2b classification satisfies the three state premises. The type-4c witness belongs to the same quantified domain.",
+        "preparer": "site-publication-422cdc749656df44a0608ddeb30a450fb3827015",
+        "reviewer": "site-review-zhFvFxpY8vOpyhdYJIC4YIrvYT8NUuuAhWHGx9hHg50",
+        "source_sha256": "57f7fc8dd74fa40e484339bbf26802d9d97800a3a1204005ace1bffd588e9b16",
+        "target_digest": "5d12d1d41025b90acf7d8366d90fd5300450ce1cb644f43c5aa2e26476552f2a"
+      },
       "source": {
         "authors": [
           "Alfred Benedito",
@@ -35,7 +59,7 @@
         "revision": "422cdc749656df44a0608ddeb30a450fb3827015",
         "sha256": "57f7fc8dd74fa40e484339bbf26802d9d97800a3a1204005ace1bffd588e9b16"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d12d1d41025b90acf7d8366d90fd5300450ce1cb644f43c5aa2e26476552f2a"
     }
   }
