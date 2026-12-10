@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero coefficients and both phase endpoints remain admissible whenever the normalizing and GHZ requirements are met.",
+      "clause": "canonical-state",
+      "conclusion": "The conditional definition returns exactly the five displayed terms and zero at the three omitted basis positions.",
+      "definitions": "The basis order is A, B, C. The five displayed coefficients occupy 000, 100, 101, 110 and 111, with the phase on 100.",
+      "dependencies": "The target uses the complex exponential of phi times the imaginary unit and the usual computational-basis indexing.",
+      "hypotheses": "The coefficient tensor is defined on every real parameter record and the ansatz tests it under isCanonical.",
+      "nonvacuity": "The canonical GHZ state with only its 000 and 111 amplitudes present is one of the displayed canonical states.",
+      "quantifiers": "Each universally tested state has six real parameters. Each of the three tensor indices ranges over Fin 2.",
+      "scope_and_credit": "This is the canonical decomposition in Benedito–Sierra Eq. (3), with its cited antecedent in Acín et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate includes zero and one as amplitude endpoints and includes zero and pi as phase endpoints.",
+      "clause": "normalization-and-phase",
+      "conclusion": "The equality fixes the squared norm of the displayed pure state to one and the phase remains between zero and pi.",
+      "definitions": "isCanonical is the conjunction of ten amplitude inequalities, one real normalization equality and two phase inequalities.",
+      "dependencies": "The displayed sum becomes the expanded sum of the five squares in Lean, with Real.pi for the phase endpoint.",
+      "hypotheses": "All coefficient inequalities and the phase inequalities are weak, exactly as in the two closed intervals of Eq. (4).",
+      "nonvacuity": "The standard GHZ parameters lambda0 = lambda4 = 1/sqrt(2), other amplitudes zero and phase zero satisfy normalization.",
+      "quantifiers": "The five scalar bounds hold for each amplitude index from zero through four and the phase bound holds for the single real phase.",
+      "scope_and_credit": "These restrictions are Eq. (4) of Benedito–Sierra and furnish the normalization expected by their canonical representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero Bloch vectors give length zero. Equal lengths and boundary values in the unit cube are permitted.",
+      "clause": "reduced-bloch-lengths",
+      "conclusion": "blochLengths returns three Euclidean lengths in A, B, C order. Each is the square root of the sum of the three coordinate squares.",
+      "definitions": "The outer product conjugates its second factor. Each reduction traces the complementary two indices. The Pauli coordinates use minus twice the imaginary part of rho01.",
+      "dependencies": "The finite-sum partial traces and Pauli coordinates are explicit in Target lines 5–15, with uses at lines 41–62.",
+      "hypotheses": "The spectral interpretation uses the Hermitian trace-one reductions provided by a normalized pure three-qubit state.",
+      "nonvacuity": "The standard GHZ state supplies three maximally mixed one-qubit reductions, so the origin is a realized length triple.",
+      "quantifiers": "The reduction and norm are defined once for each I in A, B and C and applied to the universally quantified state.",
+      "scope_and_credit": "Benedito–Sierra Eq. (5) gives the Pauli representation and its following text credits the Bloch-norm representation to Mosseri.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal belongs to the geometry, including the origin and interior points, and the distance vanishes there.",
+      "clause": "euclidean-diagonal-distance",
+      "conclusion": "The correction term in the ansatz uses this point-to-line distance with the same coordinate triple used for the norm.",
+      "definitions": "The Lean range of t mapped to (t,t,t) sits in the Euclidean space of dimension three. Metric.infDist is the perpendicular distance to this line.",
+      "dependencies": "Target uses WithLp.toLp 2 on the diagonal and on the input triple so Metric.infDist receives Euclidean inputs.",
+      "hypotheses": "The source introduces the distance on the physical unit cube, whose triples embed in the same Euclidean space.",
+      "nonvacuity": "Appendix A Eq. (A2) identifies standard and generalized GHZ states on this diagonal, including the standard GHZ origin.",
+      "quantifiers": "The diagonal is parameterized by every real scalar and the distance is defined for every real length triple.",
+      "scope_and_credit": "Appendix B p. 17 defines the perpendicular distance immediately before Eq. (B9). Section III uses it in Eq. (15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition also makes sense when either endpoint amplitude vanishes. In that case Eq. (10) gives zero tangle.",
+      "clause": "canonical-three-tangle",
+      "conclusion": "Four times the complex modulus equals four times the squared real product, as both sides of the displayed definition require.",
+      "definitions": "cayley is the full quartic. For the canonical tensor, every monomial except the squared 000 and 111 product contains a coefficient equal to zero.",
+      "dependencies": "Target applies the complex norm to cayley of amplitudes. The fixed upstream proof records the canonical simplification on lines 176–182.",
+      "hypotheses": "The displayed simplification uses the canonical support and the real first and last amplitudes. These are parameters of the target state.",
+      "nonvacuity": "The standard GHZ state has nonzero endpoint amplitudes and its tangle equals one, as in the source.",
+      "quantifiers": "The tangle is a real-valued function of each canonical state with a quartic on its eight complex tensor coefficients.",
+      "scope_and_credit": "The tangle formula is Benedito–Sierra Eq. (10), which credits the underlying hyperdeterminant to Cayley.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either endpoint is zero the product vanishes and the GHZ premise fails, consistently with the canonical tangle formula.",
+      "clause": "ghz-condition",
+      "conclusion": "The single product condition is equivalent to both endpoint amplitudes being nonzero and to the canonical tangle being positive.",
+      "definitions": "isGHZ requires the product of the first and last real amplitudes to be nonzero.",
+      "dependencies": "The GHZ classification at pp. 4–5 is read together with the tangle identity in Eq. (10).",
+      "hypotheses": "Within the source classification, the GHZ class has genuine tripartite entanglement. Eq. (10) detects it by nonzero tangle for canonical pure states.",
+      "nonvacuity": "The standard GHZ example in Section II has both endpoint amplitudes nonzero and meets the condition.",
+      "quantifiers": "The GHZ condition is tested for every state in the universal assertion after the canonical-state condition.",
+      "scope_and_credit": "Benedito–Sierra discuss the GHZ class in Section II using the earlier Acín classification and its canonical form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The invariant definitions accept zero values. The type-5 criterion separately requires every entry to be nonzero.",
+      "clause": "acin-invariants",
+      "conclusion": "The vector of invariants matches J1 through J5 in order. The factor mu0 and the signs inside J5 agree with the displayed definition.",
+      "definitions": "The squared complex modulus gives Delta. The remaining entries are the three mu0 products and mu0 times Delta plus mu2 mu3 minus mu1 mu4.",
+      "dependencies": "Target uses Complex.normSq for Delta. The invariant formulas are recorded in the fixed archive with the direct Acín Eq. (23) locator.",
+      "hypotheses": "The mu values are squares of real canonical amplitudes and the same complex phase is used in the defining difference.",
+      "nonvacuity": "For standard GHZ, J4 is positive and the other four vanish, as in the source type-2b example.",
+      "quantifiers": "For each canonical state there are five real invariants, indexed from one in the prose and from zero in Fin 5.",
+      "scope_and_credit": "Acín et al. Eq. (23) supplies the five formulas cited as reference [1] by Benedito–Sierra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "States with exactly equal Bloch lengths are allowed when the type-5 predicate fails. A positive distance premise would change the printed domain.",
+      "clause": "type-five-exclusion",
+      "conclusion": "A canonical GHZ state with at least one zero amplitude or one zero invariant satisfies the type exclusion.",
+      "definitions": "isType5 conjoins the five amplitude tests with the universal test on jInvariants. The target uses the negation of the entire predicate.",
+      "dependencies": "The five Acín invariants are defined at Target lines 78–84 and the exclusion is used explicitly in the quantifier at line 106.",
+      "hypotheses": "The source says GHZ excluding type 5. The independent isCanonical and isGHZ hypotheses still apply to every state tested by the ansatz.",
+      "nonvacuity": "Section II includes the standard type-2b GHZ state, which has three vanishing middle amplitudes and satisfies the exclusion.",
+      "quantifiers": "The type-5 predicate tests all five amplitudes and all five invariant indices for each canonical state.",
+      "scope_and_credit": "Benedito–Sierra give the type-5 criterion on p. 5 and apply the exclusion immediately after Eq. (15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate equation also tests diagonal triples, where the correction vanishes. Zero extension gives a globally nonnegative function from a nonnegative function on realized triples.",
+      "clause": "uniform-nonnegative-ansatz",
+      "conclusion": "The tangle equals one minus the squared length of the triple divided by three minus the product of the diagonal distance and F of the triple.",
+      "definitions": "The input triple contains the reduced Bloch lengths. The squared norm sums their squares, and the distance uses the Euclidean main diagonal.",
+      "dependencies": "Equations (3)–(5), (8), (10), the § II classification and Appendix B determine the objects used by the frozen target.",
+      "hypotheses": "The universally tested states are normalized canonical pure states in GHZ with the full type-5 predicate negated, as in the printed restriction.",
+      "nonvacuity": "The source type-2b example shows that the quantified state class is inhabited. The fixed upstream refutation uses an admissible type-4c state.",
+      "quantifiers": "There is one function F for the entire state class. Its universal nonnegativity is paired with a universal state equation under three premises.",
+      "scope_and_credit": "Benedito and Sierra proposed the equation in arXiv v2. TrureTuring later recorded a proof of the negation of the same existence claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45c9e6450a2d33d07a6c695b701ca3ad9fad2caa7deba9c4325c555a1a5b369f",
+  "repository": "lean4human/L4H-20261210-023713-F4AC-BeneditoSierraGeometricThreeTangleAnsatz",
+  "reviewer_operation": "site-review-zhFvFxpY8vOpyhdYJIC4YIrvYT8NUuuAhWHGx9hHg50",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement contains the full Eq. (15) equality, the nonnegative function and the printed GHZ restriction. The clauses account for the complete canonical tensor and normalization, the three reduced matrices and their Bloch lengths, the Euclidean main-diagonal line, the exact Cayley tangle, and the GHZ and type-5 predicates. The quantifier over the function precedes the state quantifier, and zero extension makes the total function equivalent to a function on realized triples. Equation (16) and Appendix B give selected approximations, while Eq. (15) states the exact ansatz. The abstract, introduction and conclusion describe the corresponding hyperdeterminant modulus through Eq. (10).",
+  "source_digest": "57f7fc8dd74fa40e484339bbf26802d9d97800a3a1204005ace1bffd588e9b16",
+  "target_id": "proposition"
+}
