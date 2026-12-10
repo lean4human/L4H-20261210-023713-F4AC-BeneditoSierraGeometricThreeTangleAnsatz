@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-023713-F4AC-BeneditoSierraGeometricThreeTangleAnsatz",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider a normalized pure three-qubit state in canonical form\n$$\n|\\psi\\rangle=\\lambda_0|000\\rangle+\\lambda_1 e^{i\\phi}|100\\rangle+\n\\lambda_2|101\\rangle+\\lambda_3|110\\rangle+\\lambda_4|111\\rangle.\n$$\nFor each qubit $I\\in\\{A,B,C\\}$, let $\\rho_I$ be the reduced density matrix obtained by tracing the other two qubits out of $|\\psi\\rangle\\langle\\psi|$. Write $\\rho_I=(\\mathbf{1}+\\mathbf{b}_I\\cdot\\boldsymbol{\\sigma})/2$ in terms of the Pauli matrices, and define $r_I=\\|\\mathbf{b}_I\\|_2$ and $\\mathbf{r}=(r_A,r_B,r_C)$. Let $V_{\\mathrm{line}}=\\{(t,t,t):t\\in\\mathbb{R}\\}$ and let $d(\\mathbf{r},V_{\\mathrm{line}})$ be the Euclidean distance to this line. The three-tangle is $\\tau(\\psi)=4|\\operatorname{Hdet}(t_{ijk})|=4\\lambda_0^2\\lambda_4^2$, where $t_{ijk}$ are the eight complex amplitudes and $\\operatorname{Hdet}$ is Cayley's $2\\times2\\times2$ hyperdeterminant.\n\nDoes there exist a single function $F:\\mathbb{R}^3\\to\\mathbb{R}$ with $F(\\mathbf{r})\\ge 0$ everywhere such that, for every normalized canonical state in the GHZ class excluding type 5,\n$$\n\\tau(\\psi)=1-\\frac{r_A^2+r_B^2+r_C^2}{3}\n-d(\\mathbf{r},V_{\\mathrm{line}})F(\\mathbf{r})?\n$$",
+          "title": "Benedito–Sierra geometric three-tangle ansatz (Equation 15)",
+          "value": "The conjecture asks whether the three local Bloch-vector lengths together with their distance from the main diagonal suffice to express genuine tripartite entanglement for every nongeneric GHZ state. It also gives a prospective geometric expression for the modulus of Cayley’s hyperdeterminant."
+        },
+        "zh": {
+          "statement": "考虑处于规范形式的归一化三量子比特纯态\n$$\n|\\psi\\rangle=\\lambda_0|000\\rangle+\\lambda_1e^{i\\phi}|100\\rangle+\n\\lambda_2|101\\rangle+\\lambda_3|110\\rangle+\\lambda_4|111\\rangle.\n$$\n对每个量子比特 $I\\in\\{A,B,C\\}$，令 $\\rho_I$ 为对 $|\\psi\\rangle\\langle\\psi|$ 中另外两个量子比特取偏迹得到的约化密度矩阵。用 Pauli 矩阵写成 $\\rho_I=(\\mathbf{1}+\\mathbf{b}_I\\cdot\\boldsymbol{\\sigma})/2$，并令 $r_I=\\|\\mathbf{b}_I\\|_2$、$\\mathbf{r}=(r_A,r_B,r_C)$。设 $V_{\\mathrm{line}}=\\{(t,t,t):t\\in\\mathbb{R}\\}$，$d(\\mathbf{r},V_{\\mathrm{line}})$ 为到该直线的欧氏距离。三缠结量为 $\\tau(\\psi)=4|\\operatorname{Hdet}(t_{ijk})|=4\\lambda_0^2\\lambda_4^2$，其中 $t_{ijk}$ 是态的八个复振幅，$\\operatorname{Hdet}$ 是 Cayley 的 $2\\times2\\times2$ 超行列式。\n\n是否存在一个统一的函数 $F:\\mathbb{R}^3\\to\\mathbb{R}$，在全域满足 $F(\\mathbf{r})\\ge 0$，使每一个属于 GHZ 类且排除第 5 型的归一化规范态均满足\n$$\n\\tau(\\psi)=1-\\frac{r_A^2+r_B^2+r_C^2}{3}\n-d(\\mathbf{r},V_{\\mathrm{line}})F(\\mathbf{r})?\n$$",
+          "title": "Benedito–Sierra 三量子比特三缠结量的几何猜想（式 (15)）",
+          "value": "该猜想询问三个局部 Bloch 向量的长度及其到主对角线的距离，是否足以表示所有非一般型 GHZ 态的真正三体纠缠，并尝试给出 Cayley 超行列式模长的几何表达式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alfred Benedito",
+          "Germán Sierra"
+        ],
+        "locator": "§ III, “Geometry of the Tangle”, p. 7, Eq. (15) and the immediately following restriction. See § II, p. 3, Eqs. (3)–(5), pp. 4–5, GHZ classification, § III, p. 5, Eq. (10), and Appendix B, p. 17, Eq. (B9).",
+        "path": "README.md",
+        "prior_credit": "Alfred Benedito and Germán Sierra proposed Eq. (15) in their 2025 preprint. TrureTuring records a complete formal refutation of the conjecture in D5.S3.Quantum.Entanglement.ThreeQubitGeometricTangleRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "422cdc749656df44a0608ddeb30a450fb3827015",
+        "sha256": "57f7fc8dd74fa40e484339bbf26802d9d97800a3a1204005ace1bffd588e9b16"
+      },
+      "state": "preparing",
+      "target_digest": "5d12d1d41025b90acf7d8366d90fd5300450ce1cb644f43c5aa2e26476552f2a"
+    }
+  }
 }
